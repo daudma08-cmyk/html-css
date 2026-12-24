@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Тест по HTML и CSS</title>
+<meta name="claude:search" content="Онлайн-тест по основам HTML и CSS: вопросы с выбором ответа и задания на код, с автоматическим подсчётом баллов и оценкой.">
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--ink:#17233a;--acc:#2450c8;--line:#cfd9ee;--ok:#14753f;--no:#b3261e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111a2b;--card:#19243a;--ink:#e8eefb;--acc:#8fb0ff;--line:#34456b;--ok:#6fdc9c;--no:#ff958c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111a2b;--card:#19243a;--ink:#e8eefb;--acc:#8fb0ff;--line:#34456b;--ok:#6fdc9c;--no:#ff958c;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans-serif}
+main{max-width:42rem;margin:auto;padding:1rem}h1{color:var(--acc)}
+fieldset{background:var(--card);border:2px solid var(--line);border-radius:8px;margin:0 0 1rem;padding:.8rem}
+legend{font-weight:700;float:left;width:100%;margin-bottom:.4rem}label{display:block;clear:both;padding:.3rem 0}
+input[type=text],textarea{box-sizing:border-box;width:100%;font:16px monospace;padding:.5rem;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:4px}
+textarea{height:9rem;clear:both}
+button{font:inherit;padding:.6rem 1.4rem;background:var(--acc);color:var(--bg);border:0;border-radius:6px;cursor:pointer}
+.ok{border-color:var(--ok)}.no{border-color:var(--no)}#res{font-size:1.3rem;font-weight:700}
+</style>
+</head>
+<body>
+<main>
+<h1>Тест по HTML и CSS</h1>
+<div id="qs"></div>
+<button id="go">Завершить тест</button>
+<p id="res" aria-live="polite"></p>
+</main>
+<script>
+const Q=[
+['Что такое HTML?',['язык программирования игр','язык гипертекстовой разметки','язык оформления страниц'],1],
+['Какой тег является корневым?',['<body>','<head>','<html>'],2],
+['Какой тег одиночный?',['<p>','<br>','<span>'],1],
+['Где размещают видимое содержимое страницы?',['в <body>','в <head>','в <title>'],0],
+['Какой элемент блочный?',['<b>','<i>','<h2>'],2],
+['Какой тег делает текст курсивом?',['<b>','<i>','<p>'],1],
+['Как расшифровывается CSS?',['Cascading Style Sheets','Computer Style System','Creative Sheet Styles'],0],
+['Как подключить файл стилей?',['<style src="style.css">','<link rel="stylesheet" href="./style.css">','<a href="style.css">'],1],
+['Как в CSS выбрать элементы с классом text?',['text','#text','.text'],2],
+['Какое значение list-style-type даёт квадратные маркеры?',['disc','square','circle'],1],
+['Какой тег задаёт термин в списке описаний?',['<dt>','<dd>','<li>'],0],
+['Чем блочный элемент отличается от строчного?',['Всегда выделен жирным','Начинается с новой строки','Не имеет закрывающего тега'],1,2],
+['Что является свойством в записи h1 { color: red; }?',['h1','red','color'],2,2]
+];
+const C=[
+['Создайте маркированный список из трёх любимых фруктов.',c=>new DOMParser().parseFromString(c,'text/html').querySelectorAll('ul>li').length>=3],
+['Напишите абзац с классом hello и CSS-правило в <style>, которое делает его синим (blue).',c=>!!new DOMParser().parseFromString(c,'text/html').querySelector('p.hello')&&/\.hello\s*\{[^}]*(?<![-\w])color\s*:\s*blue\s*[;}]/i.test(c)]
+];
+const qs=document.getElementById('qs'),el=(t,x)=>{const e=document.createElement(t);if(x)e.textContent=x;return e};
+const items=[];
+function box(title){const f=el('fieldset');f.append(el('legend',(items.length+1)+'. '+title));qs.append(f);return f}
+Q.forEach(([q,o,right,p=1])=>{
+  const f=box(q),n='q'+items.length;
+  o.forEach((t,i)=>{const l=el('label'),r=el('input');r.type='radio';r.name=n;r.value=i;l.append(r,' '+t);f.append(l)});
+  items.push({f,p,ok:()=>f.querySelector('input:checked')?.value==right,done:()=>!!f.querySelector('input:checked')});
+});
+C.forEach(([q,check])=>{
+  const f=box(q),a=el('textarea');a.setAttribute('aria-label','Ваш код');a.spellcheck=false;a.autocapitalize='off';f.append(a);
+  items.push({f,p:3,ok:()=>check(a.value),done:()=>!!a.value.trim()});
+});
+const go=document.getElementById('go'),res=document.getElementById('res');
+let warned=false;
+go.onclick=()=>{
+  const left=items.filter(x=>!x.done()).length;
+  if(left&&!warned){warned=true;res.textContent='Без ответа: '+left+'. Нажмите ещё раз, чтобы всё равно завершить.';return}
+  let s=0;
+  items.forEach(x=>{const ok=x.ok();if(ok)s+=x.p;x.f.className=ok?'ok':'no';x.f.querySelector('legend').append(ok?' ✓':' ✗');x.f.disabled=true});
+  const g=s>=18?5:s>=14?4:s>=10?3:2;
+  res.textContent='Результат: '+s+' из 21, оценка '+g+'.';
+  go.hidden=true;
+};
+</script>
+</body>
+</html>

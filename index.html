@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Повторение HTML и CSS</title>
+<meta name="claude:search" content="Учебный сайт для повторения основ HTML и CSS. Темы открываются по вкладкам: теги, структура страницы, текст, атрибуты, CSS и списки, с примерами кода и проверочными вопросами.">
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--ink:#17233a;--acc:#2450c8;--code:#e6ecf8;--ok:#14753f;--no:#b3261e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111a2b;--card:#19243a;--ink:#e8eefb;--acc:#8fb0ff;--code:#0c1424;--ok:#6fdc9c;--no:#ff958c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111a2b;--card:#19243a;--ink:#e8eefb;--acc:#8fb0ff;--code:#0c1424;--ok:#6fdc9c;--no:#ff958c;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,sans-serif}
+main,header{max-width:44rem;margin:auto;padding:1rem}
+h1{margin:0;font-size:2rem}h1 span{font-family:monospace;color:var(--acc)}
+nav{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem}
+a,button{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--code);border-radius:6px;padding:.35rem .7rem;text-decoration:none;cursor:pointer}
+a[aria-current]{border-color:var(--acc);color:var(--acc)}
+h2{color:var(--acc)}h3{margin:1.4rem 0 .3rem}
+pre,code{background:var(--code);border-radius:4px;font-family:monospace}
+pre{padding:.8rem;overflow-x:auto}code{padding:0 .25em}
+.q{background:var(--card);padding:.8rem;border-radius:8px;margin:.8rem 0}
+.q button{margin:.25rem .25rem 0 0}
+textarea,iframe{box-sizing:border-box;width:100%;border:2px solid var(--code);border-radius:6px}textarea{height:12rem;padding:.6rem;font:15px/1.5 monospace;background:var(--card);color:var(--ink)}iframe{height:10rem;background:#fff}
+button.ok{border-color:var(--ok);color:var(--ok)}button.no{border-color:var(--no);color:var(--no)}
+</style>
+</head>
+<body>
+<header><h1><span>&lt;/&gt;</span> Повторяем HTML и CSS</h1><nav></nav></header>
+<main></main>
+<script>
+const T=[
+['html','HTML и теги',`<p><b>HTML</b> (HyperText Markup Language) — язык гипертекстовой разметки. Он задаёт структуру веб-страницы.</p><p><b>Тег</b> — запись в угловых скобках, которая подсказывает браузеру, что за содержимое перед ним.</p><h3>Парные теги</h3><p>Есть открывающий и закрывающий тег:</p><pre>&lt;p&gt;Текст абзаца&lt;/p&gt;</pre><h3>Одиночные теги</h3><p>Не имеют закрывающей части: <code>&lt;br&gt;</code> переносит строку, <code>&lt;hr&gt;</code> рисует разделительную линию.</p>`,
+[['Какой тег одиночный?',['<p>','<br>','<body>'],1],['Чем отличается закрывающий тег?',['Косой чертой /','Точкой','Звёздочкой'],0]]],
+['struktura','Структура страницы',`<pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+  &lt;head&gt;
+    &lt;title&gt;Моя страница&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;p&gt;Привет!&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</pre><p><code>&lt;!DOCTYPE html&gt;</code> сообщает браузеру, что это современный HTML.</p><p><code>&lt;html&gt;</code> — корневой элемент, внутри него всё содержимое.</p><p><code>&lt;head&gt;</code> — служебная информация: метатеги, подключение стилей. <code>&lt;title&gt;</code> задаёт название вкладки.</p><p><code>&lt;body&gt;</code> — то, что видно на странице: текст, картинки, таблицы, списки.</p>`,
+[['Где пишут видимый текст?',['В head','В body','В title'],1],['Где показывается title?',['На вкладке браузера','Внизу страницы','Нигде'],0]]],
+['tekst','Текст и элементы',`<p><code>&lt;p&gt;</code> — абзац. Начинается с новой строки, имеет отступы сверху и снизу.</p><p><code>&lt;span&gt;</code> — строчный контейнер для части текста.</p><p><code>&lt;b&gt;</code> — <b>жирный</b> (bold), <code>&lt;i&gt;</code> — <i>курсив</i>.</p><h3>Блочные элементы</h3><p>Начинаются с новой строки и по умолчанию занимают всю доступную ширину: <code>p, h1, h2, h3</code>.</p><h3>Строчные элементы</h3><p>Остаются в той же строке: <code>span, b, i</code>.</p>`,
+[['Какой элемент блочный?',['span','b','h2'],2],['Какой тег делает курсив?',['<i>','<b>','<p>'],0]]],
+['atributy','Атрибуты и class',`<p><b>Атрибут</b> — дополнительная запись в открывающем теге вида <code>имя="значение"</code>. Например, <code>href</code> задаёт адрес ссылки.</p><p><b>class</b> — имя, по которому CSS находит элементы. Один класс можно дать нескольким тегам.</p><pre>&lt;p class="text"&gt;Привет!&lt;/p&gt;</pre><p>В CSS перед именем класса ставят точку:</p><pre>.text {
+  color: red;
+}</pre>`,
+[['Как выбрать класс text в CSS?',['text','.text','<text>'],1],['Где пишут атрибут?',['В открывающем теге','В закрывающем теге','После тега'],0]]],
+['css','CSS',`<p><b>CSS</b> (Cascading Style Sheets, «каскадные таблицы стилей») описывает внешний вид HTML-документа.</p><h3>Подключение файла</h3><p>Строку пишут внутри <code>&lt;head&gt;</code>. Кавычки только прямые: " ".</p><pre>&lt;link rel="stylesheet" href="./style.css"&gt;</pre><h3>Селектор и блок объявлений</h3><pre>h1 {
+  color: red;
+  background: yellow;
+}</pre><p><code>h1</code> — <b>селектор</b>: выбирает элементы. В <code>{ }</code> находится <b>блок объявлений</b>: пары «свойство: значение», разделённые <code>;</code>.</p>`,
+[['Что здесь свойство: color: red;',['color','red',';'],0],['Каким тегом подключают CSS-файл?',['<style-file>','<a>','<link>'],2]]],
+['spiski','Списки',`<h3>Маркированный список</h3><pre>&lt;ul&gt;
+  &lt;li&gt;Яблоко&lt;/li&gt;
+  &lt;li&gt;Груша&lt;/li&gt;
+&lt;/ul&gt;</pre><ul><li>Яблоко</li><li>Груша</li></ul><p>Вид маркера меняет свойство <code>list-style-type</code>: <code>disc</code> (чёрный круг, по умолчанию), <code>circle</code> (пустой круг), <code>square</code> (квадрат), <code>none</code> (без маркера).</p><h3>Список описаний</h3><p><code>&lt;dl&gt;</code> — список, <code>&lt;dt&gt;</code> — термин, <code>&lt;dd&gt;</code> — описание.</p><pre>&lt;dl&gt;
+  &lt;dt&gt;Жамевю&lt;/dt&gt;
+  &lt;dd&gt;Знакомое вдруг кажется незнакомым.&lt;/dd&gt;
+&lt;/dl&gt;</pre>`,
+[['Какое значение убирает маркер?',['square','none','circle'],1],['Какой тег задаёт термин?',['<dt>','<dd>','<li>'],0]]]
+];
+const has=(d,s)=>!!d.querySelector(s);
+const rule=(c,sel,prop,val)=>(c.match(new RegExp('(^|[\\s}>])'+sel.replace('.','\\.')+'\\s*\\{[^}]*','gi'))||[]).some(r=>new RegExp('[{;\\s]'+prop+'\\s*:\\s*'+val+'\\s*(;|$)','i').test(r));
+const E={
+html:['Напишите абзац и перенесите в нём строку тегом br.',(d)=>has(d,'p br')],
+struktura:['Напишите страницу целиком: в head добавьте title, в body добавьте абзац.',(d,c)=>/<head>[\s\S]*<title>[^<]+<\/title>[\s\S]*<\/head>\s*<body>[\s\S]*<p[\s>][\s\S]*<\/p>[\s\S]*<\/body>/i.test(c)],
+tekst:['В одном абзаце сделайте одно слово жирным, а другое курсивом.',(d)=>has(d,'p b')&&has(d,'p i')],
+atributy:['Создайте абзац с классом hello и в теге style сделайте его синим (blue).',(d,c)=>has(d,'p.hello')&&rule(c,'.hello','color','blue')],
+css:['Создайте заголовок h1. В теге style задайте ему красный текст и жёлтый фон.',(d,c)=>has(d,'h1')&&rule(c,'h1','color','red')&&rule(c,'h1','background(-color)?','yellow')],
+spiski:['Сделайте список ul из трёх пунктов с квадратными маркерами.',(d,c)=>d.querySelectorAll('ul>li').length>=3&&rule(c,'ul','list-style-type','square')]
+};
+const nav=document.querySelector('nav'),main=document.querySelector('main');
+function show(){
+  const t=T.find(x=>'#'+x[0]===location.hash)||T[0];
+  nav.innerHTML=T.map(x=>`<a href="#${x[0]}"${x===t?' aria-current="page"':''}>${x[1]}</a>`).join('');
+  main.innerHTML=`<h2>${t[1]}</h2>${t[2]}<h3>Проверь себя</h3>`;
+  t[3].forEach(([q,opts,right])=>{
+    const d=document.createElement('div'),r=document.createElement('p');
+    d.className='q';d.append(q,document.createElement('br'));r.setAttribute('aria-live','polite');
+    opts.forEach((o,i)=>{
+      const b=document.createElement('button');b.textContent=o;
+      b.onclick=()=>{d.querySelectorAll('button').forEach(x=>x.className='');b.className=i===right?'ok':'no';r.textContent=i===right?'✓ Верно!':'✗ Неверно, попробуй ещё раз.'};
+      d.append(b);
+    });
+    d.append(r);main.append(d);
+  });
+  const [task,check]=E[t[0]],x=document.createElement('section');
+  x.innerHTML='<h3>Упражнение</h3><p></p><textarea spellcheck="false" autocapitalize="off" aria-label="Ваш код" placeholder="Напишите код здесь"></textarea><p><button>Проверить</button> <span aria-live="polite"></span></p><iframe sandbox title="Результат"></iframe>';
+  x.querySelector('p').textContent=task;
+  const a=x.querySelector('textarea'),f=x.querySelector('iframe'),m=x.querySelector('span');
+  a.oninput=()=>{f.srcdoc=a.value;m.textContent=''};
+  x.querySelector('button').onclick=()=>{m.textContent=check(new DOMParser().parseFromString(a.value,'text/html'),a.value)?'✓ Задание выполнено!':'✗ Пока не всё. Перечитайте задание и проверьте теги.'};
+  main.append(x);
+}
+addEventListener('hashchange',show);show();
+</script>
+</body>
+</html>
