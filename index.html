@@ -1,100 +1,165 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Повторение HTML и CSS</title>
-<meta name="claude:search" content="Учебный сайт для повторения основ HTML и CSS. Темы открываются по вкладкам: теги, структура страницы, текст, атрибуты, CSS и списки, с примерами кода и проверочными вопросами.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тест по основам информатики</title>
 <style>
-:root{--bg:#f3f6fb;--card:#fff;--ink:#17233a;--acc:#2450c8;--code:#e6ecf8;--ok:#14753f;--no:#b3261e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111a2b;--card:#19243a;--ink:#e8eefb;--acc:#8fb0ff;--code:#0c1424;--ok:#6fdc9c;--no:#ff958c;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#111a2b;--card:#19243a;--ink:#e8eefb;--acc:#8fb0ff;--code:#0c1424;--ok:#6fdc9c;--no:#ff958c;color-scheme:dark}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,sans-serif}
-main,header{max-width:44rem;margin:auto;padding:1rem}
-h1{margin:0;font-size:2rem}h1 span{font-family:monospace;color:var(--acc)}
-nav{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem}
-a,button{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--code);border-radius:6px;padding:.35rem .7rem;text-decoration:none;cursor:pointer}
-a[aria-current]{border-color:var(--acc);color:var(--acc)}
-h2{color:var(--acc)}h3{margin:1.4rem 0 .3rem}
-pre,code{background:var(--code);border-radius:4px;font-family:monospace}
-pre{padding:.8rem;overflow-x:auto}code{padding:0 .25em}
-.q{background:var(--card);padding:.8rem;border-radius:8px;margin:.8rem 0}
-.q button{margin:.25rem .25rem 0 0}
-textarea,iframe{box-sizing:border-box;width:100%;border:2px solid var(--code);border-radius:6px}textarea{height:12rem;padding:.6rem;font:15px/1.5 monospace;background:var(--card);color:var(--ink)}iframe{height:10rem;background:#fff}
-button.ok{border-color:var(--ok);color:var(--ok)}button.no{border-color:var(--no);color:var(--no)}
+:root{color-scheme:light dark;--bg:#eef3f8;--card:#fff;--ink:#14263d;--line:#c5d3e3;--acc:#1f5fd1;--ok:#17794a;--bad:#b3362b}
+@media(prefers-color-scheme:dark){:root{--bg:#101b2a;--card:#18273b;--ink:#e8eff8;--line:#34496a;--acc:#7fadff;--ok:#5fd39b;--bad:#ff8d80}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Segoe UI",system-ui,sans-serif}
+main{max-width:680px;margin:auto;padding:20px 16px 60px}
+h1{font-size:1.7rem;line-height:1.2}
+button{font:inherit;color:inherit;background:var(--card);border:2px solid var(--line);border-radius:8px;padding:9px 16px;cursor:pointer}
+button[aria-pressed=true],.main{border-color:var(--acc);color:var(--acc);font-weight:600}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc)}
+fieldset{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:0 0 14px;padding:14px;min-width:0}
+legend{float:left;width:100%;padding:0;font-weight:600;margin-bottom:6px}
+label{display:flex;gap:10px;clear:both;padding:6px;border-radius:6px;cursor:pointer}
+.ok{color:var(--ok);font-weight:600}.no{color:var(--bad)}h3{font-size:1rem;margin:18px 0 4px}.bad{color:var(--bad);text-decoration:line-through}
+select{font:inherit;color:inherit;background:var(--card);border:2px solid var(--line);border-radius:6px;padding:6px;max-width:100%}select:focus-visible{outline:3px solid var(--acc)}
+.row{clear:both;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:6px 0}
+#res{font-size:1.3rem;font-weight:600}
 </style>
 </head>
 <body>
-<header><h1><span>&lt;/&gt;</span> Повторяем HTML и CSS</h1><nav></nav></header>
-<main></main>
+<main>
+<h1>Тест по основам информатики</h1>
+<p>Ответьте на 40 вопросов, выполните 6 заданий на сопоставление и нажмите «Проверить».</p>
+<form id="f"></form>
+<h2>Сопоставление</h2>
+<form id="m"></form>
+<p id="res" role="status"></p>
+<p><button class="main" id="check">Проверить</button> <button id="again">Пройти заново</button></p>
+<section id="errors"></section>
+</main>
 <script>
-const T=[
-['html','HTML и теги',`<p><b>HTML</b> (HyperText Markup Language) — язык гипертекстовой разметки. Он задаёт структуру веб-страницы.</p><p><b>Тег</b> — запись в угловых скобках, которая подсказывает браузеру, что за содержимое перед ним.</p><h3>Парные теги</h3><p>Есть открывающий и закрывающий тег:</p><pre>&lt;p&gt;Текст абзаца&lt;/p&gt;</pre><h3>Одиночные теги</h3><p>Не имеют закрывающей части: <code>&lt;br&gt;</code> переносит строку, <code>&lt;hr&gt;</code> рисует разделительную линию.</p>`,
-[['Какой тег одиночный?',['<p>','<br>','<body>'],1],['Чем отличается закрывающий тег?',['Косой чертой /','Точкой','Звёздочкой'],0]]],
-['struktura','Структура страницы',`<pre>&lt;!DOCTYPE html&gt;
-&lt;html&gt;
-  &lt;head&gt;
-    &lt;title&gt;Моя страница&lt;/title&gt;
-  &lt;/head&gt;
-  &lt;body&gt;
-    &lt;p&gt;Привет!&lt;/p&gt;
-  &lt;/body&gt;
-&lt;/html&gt;</pre><p><code>&lt;!DOCTYPE html&gt;</code> сообщает браузеру, что это современный HTML.</p><p><code>&lt;html&gt;</code> — корневой элемент, внутри него всё содержимое.</p><p><code>&lt;head&gt;</code> — служебная информация: метатеги, подключение стилей. <code>&lt;title&gt;</code> задаёт название вкладки.</p><p><code>&lt;body&gt;</code> — то, что видно на странице: текст, картинки, таблицы, списки.</p>`,
-[['Где пишут видимый текст?',['В head','В body','В title'],1],['Где показывается title?',['На вкладке браузера','Внизу страницы','Нигде'],0]]],
-['tekst','Текст и элементы',`<p><code>&lt;p&gt;</code> — абзац. Начинается с новой строки, имеет отступы сверху и снизу.</p><p><code>&lt;span&gt;</code> — строчный контейнер для части текста.</p><p><code>&lt;b&gt;</code> — <b>жирный</b> (bold), <code>&lt;i&gt;</code> — <i>курсив</i>.</p><h3>Блочные элементы</h3><p>Начинаются с новой строки и по умолчанию занимают всю доступную ширину: <code>p, h1, h2, h3</code>.</p><h3>Строчные элементы</h3><p>Остаются в той же строке: <code>span, b, i</code>.</p>`,
-[['Какой элемент блочный?',['span','b','h2'],2],['Какой тег делает курсив?',['<i>','<b>','<p>'],0]]],
-['atributy','Атрибуты и class',`<p><b>Атрибут</b> — дополнительная запись в открывающем теге вида <code>имя="значение"</code>. Например, <code>href</code> задаёт адрес ссылки.</p><p><b>class</b> — имя, по которому CSS находит элементы. Один класс можно дать нескольким тегам.</p><pre>&lt;p class="text"&gt;Привет!&lt;/p&gt;</pre><p>В CSS перед именем класса ставят точку:</p><pre>.text {
-  color: red;
-}</pre>`,
-[['Как выбрать класс text в CSS?',['text','.text','<text>'],1],['Где пишут атрибут?',['В открывающем теге','В закрывающем теге','После тега'],0]]],
-['css','CSS',`<p><b>CSS</b> (Cascading Style Sheets, «каскадные таблицы стилей») описывает внешний вид HTML-документа.</p><h3>Подключение файла</h3><p>Строку пишут внутри <code>&lt;head&gt;</code>. Кавычки только прямые: " ".</p><pre>&lt;link rel="stylesheet" href="./style.css"&gt;</pre><h3>Селектор и блок объявлений</h3><pre>h1 {
-  color: red;
-  background: yellow;
-}</pre><p><code>h1</code> — <b>селектор</b>: выбирает элементы. В <code>{ }</code> находится <b>блок объявлений</b>: пары «свойство: значение», разделённые <code>;</code>.</p>`,
-[['Что здесь свойство: color: red;',['color','red',';'],0],['Каким тегом подключают CSS-файл?',['<style-file>','<a>','<link>'],2]]],
-['spiski','Списки',`<h3>Маркированный список</h3><pre>&lt;ul&gt;
-  &lt;li&gt;Яблоко&lt;/li&gt;
-  &lt;li&gt;Груша&lt;/li&gt;
-&lt;/ul&gt;</pre><ul><li>Яблоко</li><li>Груша</li></ul><p>Вид маркера меняет свойство <code>list-style-type</code>: <code>disc</code> (чёрный круг, по умолчанию), <code>circle</code> (пустой круг), <code>square</code> (квадрат), <code>none</code> (без маркера).</p><h3>Список описаний</h3><p><code>&lt;dl&gt;</code> — список, <code>&lt;dt&gt;</code> — термин, <code>&lt;dd&gt;</code> — описание.</p><pre>&lt;dl&gt;
-  &lt;dt&gt;Жамевю&lt;/dt&gt;
-  &lt;dd&gt;Знакомое вдруг кажется незнакомым.&lt;/dd&gt;
-&lt;/dl&gt;</pre>`,
-[['Какое значение убирает маркер?',['square','none','circle'],1],['Какой тег задаёт термин?',['<dt>','<dd>','<li>'],0]]]
+// Строка: вопрос|А|Б|В|Г|номер верного ответа (0 = А, 3 = Г)
+const DATA=`
+Какой компонент выполняет основные вычисления?|Монитор|Процессор|Клавиатура|Принтер|1
+Для чего нужна оперативная память?|Для печати документов|Для постоянного хранения выключенного компьютера|Для временного хранения данных работающих программ|Для подключения к проектору|2
+Что делает операционная система?|Управляет программами, файлами и устройствами|Только открывает сайты|Только создаёт презентации|Заменяет антивирус|0
+Какое расширение обычно имеет документ Word?|.mp3|.png|.xlsx|.docx|3
+Какой формат часто выбирают для изображения с прозрачным фоном?|TXT|PNG|EXE|XLSX|1
+Что делает Ctrl + Z?|Копирует|Сохраняет|Отменяет последнее действие|Закрывает систему|2
+Что точнее всего описывает интернет?|Один сайт|Система связи и сетей между устройствами|Папка с программами|Только браузер|1
+Что из перечисленного является браузером?|Google Chrome|Windows|Excel|BIOS|0
+Для чего нужен DNS?|Для увеличения яркости|Для форматирования документов|Для архивации папок|Для поиска сетевого адреса по понятному имени сайта|3
+Что такое LAN?|Локальная сеть на ограниченной территории|Формат изображения|Антивирус|Язык программирования|0
+Какой признак наиболее похож на фишинг?|Учитель прислал знакомый учебный файл|Сайт показывает обычное расписание|Письмо пугает блокировкой и срочно требует пароль по ссылке|Документ сохранён в PDF|2
+Для чего обычно используется BIOS или UEFI?|Для рисования|Для начальной настройки оборудования и порядка загрузки|Для написания реферата|Для общения в чате|1
+Какая программа удобнее для оформления текстового документа?|Word|Excel|Калькулятор|BIOS|0
+С какого символа начинается формула в Excel?|#|&|?|=|3
+Какая формула складывает значения от C2 до C6?|=СРЗНАЧ(C2:C6)|=СУММ(C2:C6)|=МАКС(C2:C6)|=C2-C6|1
+Какое правило делает слайд понятнее?|Разместить весь текст мелким шрифтом|Использовать много случайных цветов|Оставить одну основную мысль и заметный заголовок|Добавить как можно больше анимаций|2
+Что может пользователь с ролью «читатель» в Google Документах?|Просматривать, но не изменять документ|Удалять владельца|Менять права всех участников|Редактировать без ограничений|0
+Одна программа перестала отвечать. Какое первое разумное действие?|Сразу менять BIOS|Подождать, записать симптом и попробовать безопасно перезапустить программу|Удалить все файлы|Отключить антивирус|1
+Что называют «галлюцинацией» ИИ?|Выключение экрана|Медленную печать|Правдоподобный, но выдуманный или ошибочный ответ|Установку программы|2
+Что такое алгоритм?|Случайный набор файлов|Название браузера|Вид изображения|Понятная последовательность шагов для решения задачи|3
+Для чего обычно используется SSD?|Для длительного хранения системы и файлов|Только для вывода звука|Для печати|Для управления курсором|0
+Что является периферийным устройством?|Папка|Формула|Принтер|Браузер|2
+Что такое папка?|Вид антивируса|Контейнер для организации файлов и других папок|Сайт|Формула|1
+Что означает разрешение экрана 1920 на 1080?|Количество пикселей по ширине и высоте|Скорость интернета|Размер оперативной памяти|Количество папок|0
+Какой формат обычно подходит для обычной фотографии?|EXE|XLSX|JPG|DOCX|2
+Что делает Ctrl + X?|Открывает браузер|Печатает|Сохраняет|Вырезает выбранный объект|3
+Что такое IP-адрес?|Пароль от почты|Сетевой адрес устройства или подключения|Название папки|Тип шрифта|1
+Для чего нужен маршрутизатор?|Для создания слайдов|Для редактирования фотографий|Для соединения устройств с сетью и направления трафика|Для проверки орфографии|2
+Какое утверждение верно?|Браузер использует интернет, но не является интернетом|Интернет — это только значок на рабочем столе|Word является интернетом|Без браузера локальная сеть перестаёт существовать|0
+Что даёт двухфакторная аутентификация?|Удаляет все пароли|Ускоряет монитор|Делает файл презентацией|Добавляет второй способ подтверждения входа|3
+Вы открыли UEFI и не уверены в настройке. Что безопаснее?|Изменить несколько параметров наугад|Выйти без сохранения и обратиться к специалисту|Отключить все устройства|Удалить системный раздел|1
+Что помогает одинаково оформить все заголовки в Word?|Случайные пробелы|Увеличение масштаба|Стили|Корзина|2
+Какая формула умножает A1 на B1?|=A1*B1|=A1+B1|A1*B1|=СУММ(A1:B1)|0
+Какая формула находит среднее значение от B2 до B6?|=МИН(B2:B6)|=СУММ(B2:B6)|=МАКС(B2:B6)|=СРЗНАЧ(B2:B6)|3
+Для чего нужна диаграмма?|Для запуска Windows|Для наглядного сравнения данных|Для изменения пароля|Для создания папки|1
+Что чаще всего мешает чтению презентации?|Короткий заголовок|Контрастный текст|Мелкий шрифт и слишком много текста|Одна понятная иллюстрация|2
+Что может пользователь с ролью «редактор»?|Изменять содержимое в пределах выданных прав|Только смотреть на экран|Автоматически становиться владельцем|Узнавать чужие пароли|0
+Интернет работает, но один сайт не открывается только в одном браузере. Что разумно проверить сначала?|Сразу переустановить Windows|Перезагрузить страницу, проверить адрес и попробовать другой браузер|Менять настройки BIOS|Удалить личные файлы|1
+На чём основана работа современных моделей ИИ?|На чтении мыслей|Только на одном заранее записанном ответе|На случайном нажатии клавиш|На закономерностях, найденных в большом количестве данных|3
+Что описывает условие «если — то»?|Формат изображения|Случайное действие|Выбор действия в зависимости от условия|Размер файла|2
+`;
+// Задание: [название, пары «термин=ответ»]
+const MATCH=[
+['Формат и назначение','PDF=Итоговый документ с сохранённым видом|DOCX=Редактируемый текст|XLSX=Таблица|PPTX=Презентация'],
+['Роль и возможность','Читатель=Просмотр|Комментатор=Просмотр и комментарии|Редактор=Изменение содержимого|Владелец=Управление документом и доступом'],
+['Ситуация и безопасное действие','Подозрительная ссылка=Не открывать и проверить|Неизвестная флешка=Не подключать без разрешения|Простой пароль=Заменить на длинную уникальную фразу|Работа на общем компьютере=Выйти из аккаунта'],
+['Расширение и тип файла','.docx=Текстовый документ|.xlsx=Электронная таблица|.pptx=Презентация|.png=Изображение'],
+['Действие и сочетание клавиш','Копировать=Ctrl + C|Вставить=Ctrl + V|Сохранить=Ctrl + S|Отменить=Ctrl + Z'],
+['Термин и объяснение','Интернет=Сеть и связь|Браузер=Программа для сайтов|Операционная система=Управление компьютером|DNS=Поиск адреса сайта по имени']
 ];
-const has=(d,s)=>!!d.querySelector(s);
-const rule=(c,sel,prop,val)=>(c.match(new RegExp('(^|[\\s}>])'+sel.replace('.','\\.')+'\\s*\\{[^}]*','gi'))||[]).some(r=>new RegExp('[{;\\s]'+prop+'\\s*:\\s*'+val+'\\s*(;|$)','i').test(r));
-const E={
-html:['Напишите абзац и перенесите в нём строку тегом br.',(d)=>has(d,'p br')],
-struktura:['Напишите страницу целиком: в head добавьте title, в body добавьте абзац.',(d,c)=>/<head>[\s\S]*<title>[^<]+<\/title>[\s\S]*<\/head>\s*<body>[\s\S]*<p[\s>][\s\S]*<\/p>[\s\S]*<\/body>/i.test(c)],
-tekst:['В одном абзаце сделайте одно слово жирным, а другое курсивом.',(d)=>has(d,'p b')&&has(d,'p i')],
-atributy:['Создайте абзац с классом hello и в теге style сделайте его синим (blue).',(d,c)=>has(d,'p.hello')&&rule(c,'.hello','color','blue')],
-css:['Создайте заголовок h1. В теге style задайте ему красный текст и жёлтый фон.',(d,c)=>has(d,'h1')&&rule(c,'h1','color','red')&&rule(c,'h1','background(-color)?','yellow')],
-spiski:['Сделайте список ul из трёх пунктов с квадратными маркерами.',(d,c)=>d.querySelectorAll('ul>li').length>=3&&rule(c,'ul','list-style-type','square')]
-};
-const nav=document.querySelector('nav'),main=document.querySelector('main');
+const $=id=>document.getElementById(id);
 function show(){
-  const t=T.find(x=>'#'+x[0]===location.hash)||T[0];
-  nav.innerHTML=T.map(x=>`<a href="#${x[0]}"${x===t?' aria-current="page"':''}>${x[1]}</a>`).join('');
-  main.innerHTML=`<h2>${t[1]}</h2>${t[2]}<h3>Проверь себя</h3>`;
-  t[3].forEach(([q,opts,right])=>{
-    const d=document.createElement('div'),r=document.createElement('p');
-    d.className='q';d.append(q,document.createElement('br'));r.setAttribute('aria-live','polite');
-    opts.forEach((o,i)=>{
-      const b=document.createElement('button');b.textContent=o;
-      b.onclick=()=>{d.querySelectorAll('button').forEach(x=>x.className='');b.className=i===right?'ok':'no';r.textContent=i===right?'✓ Верно!':'✗ Неверно, попробуй ещё раз.'};
-      d.append(b);
-    });
-    d.append(r);main.append(d);
+  $('errors').textContent='';
+  $('f').textContent='';$('res').textContent='';$('check').disabled=false;
+  DATA.trim().split('\n').forEach((line,n)=>{
+    const p=line.split('|'),box=document.createElement('fieldset'),head=document.createElement('legend');
+    head.textContent=(n+1)+'. '+p[0];box.append(head);
+    const opts=p.slice(1,5).map((t,i)=>({t,ok:i===+p[5]})).sort(()=>Math.random()-.5);
+    opts.push({t:'Не знаю',ok:false});
+    for(const o of opts){
+      const l=document.createElement('label'),r=document.createElement('input'),s=document.createElement('span');
+      r.type='radio';r.name='q'+n;r.value=o.ok?1:0;s.textContent=o.t;
+      l.append(r,s);box.append(l);
+    }
+    $('f').append(box);
   });
-  const [task,check]=E[t[0]],x=document.createElement('section');
-  x.innerHTML='<h3>Упражнение</h3><p></p><textarea spellcheck="false" autocapitalize="off" aria-label="Ваш код" placeholder="Напишите код здесь"></textarea><p><button>Проверить</button> <span aria-live="polite"></span></p><iframe sandbox title="Результат"></iframe>';
-  x.querySelector('p').textContent=task;
-  const a=x.querySelector('textarea'),f=x.querySelector('iframe'),m=x.querySelector('span');
-  a.oninput=()=>{f.srcdoc=a.value;m.textContent=''};
-  x.querySelector('button').onclick=()=>{m.textContent=check(new DOMParser().parseFromString(a.value,'text/html'),a.value)?'✓ Задание выполнено!':'✗ Пока не всё. Перечитайте задание и проверьте теги.'};
-  main.append(x);
+  $('m').textContent='';
+  MATCH.forEach(([title,text],n)=>{
+    const box=document.createElement('fieldset'),head=document.createElement('legend');
+    head.textContent=(n+1)+'. '+title;box.append(head);
+    const pairs=text.split('|').map(p=>p.split('='));
+    const answers=pairs.map(p=>p[1]).sort(()=>Math.random()-.5);
+    for(const [left,right] of pairs){
+      const row=document.createElement('label'),name=document.createElement('span'),sel=document.createElement('select');
+      row.className='row';name.textContent=left;sel.dataset.right=right;sel.dataset.q=title+': '+left;
+      sel.add(new Option('Выберите ответ',''));
+      for(const a of answers)sel.add(new Option(a,a));
+      sel.add(new Option('Не знаю','Не знаю'));
+      row.append(name,sel);box.append(row);
+    }
+    $('m').append(box);
+  });
 }
-addEventListener('hashchange',show);show();
+$('check').onclick=()=>{
+  const boxes=[...$('f').children];
+  const empty=boxes.find(b=>!b.querySelector(':checked'));
+  const sels=[...$('m').querySelectorAll('select')];
+  const blank=empty||sels.find(x=>!x.value);
+  if(blank){
+    $('res').textContent='Ответьте на все вопросы. Первый пропущенный показан на экране.';
+    blank.scrollIntoView();return;
+  }
+  let score=0;
+  const wrong=[];
+  for(const b of boxes){
+    const mine=b.querySelector(':checked');
+    if(mine.value!=='1')wrong.push([b.firstChild.textContent,mine.nextSibling.textContent,b.querySelector('input[value="1"]').nextSibling.textContent]);
+    for(const r of b.querySelectorAll('input')){
+      const s=r.nextSibling;r.disabled=true;
+      if(r.value==='1'){s.className='ok';s.textContent+=' ✓';if(r.checked)score++;}
+      else if(r.checked){s.className='bad';}
+    }
+  }
+  for(const x of sels){
+    x.disabled=true;
+    const ok=x.value===x.dataset.right;
+    x.style.borderColor=ok?'var(--ok)':'var(--bad)';
+    if(ok)score++;else wrong.push([x.dataset.q,x.value,x.dataset.right]);
+  }
+  const total=boxes.length+sels.length,part=score/total;
+  const mark=part>=0.9?5:part>=0.7?4:part>=0.5?3:2;
+  $('res').textContent=`Результат: ${score} из ${total}. Оценка: ${mark}.`;
+  $('check').disabled=true;
+  const add=(tag,text,cls)=>{const e=document.createElement(tag);e.textContent=text;e.className=cls||'';$('errors').append(e);return e;};
+  add('h2',wrong.length?`Ошибки: ${wrong.length}`:'Ошибок нет');
+  for(const [q,mine,right] of wrong){
+    add('h3',q);
+    add('div','Ваш ответ: '+mine,'no');
+    add('div','Правильный ответ: '+right,'ok');
+  }
+  $('res').scrollIntoView();
+};
+$('again').onclick=()=>{show();scrollTo(0,0);};
+show();
 </script>
 </body>
 </html>
